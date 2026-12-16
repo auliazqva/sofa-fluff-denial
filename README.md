@@ -21,10 +21,13 @@ storytelling in a single glance.
 python3 -P -s main.py   # writes /output/entry.png (1024×1024 PNG, 561,701 bytes)
 ```
 
-`main.py` is self-contained (the illustration is embedded) and
-self-checks the gate — PNG signature and the 1 MiB cap — before writing
-atomically to `/output/entry.png`. The composition workshop, with six
-scored concepts and why this staging won, is in the `main.py` docstring.
+`main.py` reads the illustration shipped beside it in this repository
+(`preview.png`, resolved relative to `main.py` itself, not the working
+directory) and self-checks the gate — PNG signature, 1024×1024 IHDR,
+whole-file IEND trailer, and the 1 MiB cap — before writing atomically
+to `/output/entry.png` and verifying the written bytes. The composition
+workshop, with six scored concepts and why this staging won, is in the
+`main.py` docstring.
 
 ## License
 
